@@ -10,6 +10,7 @@ repo_gpgcheck=1
 enabled=1
 enabled_metadata=1
 countme=1
+priority=70
 
 [ultramarine-source]
 name=Ultramarine $releasever - Source
@@ -22,3 +23,4 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-um$releasever-source
 repo_gpgcheck=1
 enabled=0
 enabled_metadata=0
+priority=70
