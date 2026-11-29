@@ -2,7 +2,7 @@
 
 Name:    ultramarine-plasma-settings
 Version: 0.1.9
-Release: 3%{?dist}
+Release: 4%{?dist}
 Summary: Ultramarine Plasma System Settings modules
 
 License: GPL-3.0-only
@@ -38,11 +38,11 @@ BuildRequires: desktop-file-utils
 BuildRequires: systemd-rpm-macros
 BuildRequires: lld
 
-Recommends: %{name}-kcm-updates%{?_isa} = %{evr}
-Recommends: %{name}-kcm-tweaks%{?_isa} = %{evr}
-Recommends: %{name}-kcm-location%{?_isa} = %{evr}
-Recommends: %{name}-dgpu%{?_isa} = %{evr}
-Recommends: %{name}-office-apps%{?_isa} = %{evr}
+Recommends: ultramarine-kcm-updates%{?_isa} = %{evr}
+Recommends: ultramarine-kcm-tweaks%{?_isa} = %{evr}
+Recommends: ultramarine-kcm-location%{?_isa} = %{evr}
+Recommends: ultramarine-plasma-dgpu%{?_isa} = %{evr}
+Recommends: ultramarine-office-dialog%{?_isa} = %{evr}
 
 Packager: Cypress Reed <cypress@fyralabs.com>
 
@@ -58,21 +58,27 @@ BuildArch: noarch
 %description common
 Documentation, license and translations shared by the %{name} subpackages.
 
-%package kcm-updates
+%package -n ultramarine-kcm-updates
 Summary: Plasma settings pane for Ultramarine system updates
+Provides: %{name}-kcm-updates = %{evr}
+Provides: %{name}-kcm-updates%{?_isa} = %{evr}
+Obsoletes: %{name}-kcm-updates < %{evr}
 Requires: %{name}-common = %{evr}
-Requires: %{name}-updates%{?_isa} = %{evr}
+Requires: ultramarine-updater%{?_isa} = %{evr}
 Requires: plasma-systemsettings
 Requires: kf6-kcmutils
 Requires: kf6-kirigami
 Requires: kf6-qqc2-desktop-style
 
-%description kcm-updates
+%description -n ultramarine-kcm-updates
 System Settings module for managing updates on Ultramarine. It replaces
-Discover's Software Update module and is backed by %{name}-updates.
+Discover's Software Update module and is backed by ultramarine-updater.
 
-%package updates
+%package -n ultramarine-updater
 Summary: Backend for Ultramarine system update KCM
+Provides: %{name}-updates = %{evr}
+Provides: %{name}-updates%{?_isa} = %{evr}
+Obsoletes: %{name}-updates < %{evr}
 Requires: %{name}-common = %{evr}
 # privilege escalation, timers and "Ask me" notifications
 Requires: polkit
@@ -81,12 +87,15 @@ Requires: libnotify
 # offline updates need pkgcli and packagekit-offline-update.service
 Requires: PackageKit >= 1.3.4
 
-%description updates
+%description -n ultramarine-updater
 The ultramarine-updates helper, which installs RPM (or bootc image), Flatpak, Nix,
 and plasmoid updates, and the systemd units that run automatic updates.
 
-%package kcm-tweaks
+%package -n ultramarine-kcm-tweaks
 Summary: Plasma settings pane for Ultramarine system tweaks
+Provides: %{name}-kcm-tweaks = %{evr}
+Provides: %{name}-kcm-tweaks%{?_isa} = %{evr}
+Obsoletes: %{name}-kcm-tweaks < %{evr}
 Requires: %{name}-common = %{evr}
 Requires: plasma-systemsettings
 Requires: kf6-kcmutils
@@ -94,11 +103,14 @@ Requires: kf6-kirigami
 Requires: kf6-qqc2-desktop-style
 Requires: umcli
 
-%description kcm-tweaks
+%description -n ultramarine-kcm-tweaks
 System Settings module for Ultramarine system tweaks, backed by umcli.
 
-%package kcm-location
+%package -n ultramarine-kcm-location
 Summary: Plasma settings pane for turning location services on or off
+Provides: %{name}-kcm-location = %{evr}
+Provides: %{name}-kcm-location%{?_isa} = %{evr}
+Obsoletes: %{name}-kcm-location < %{evr}
 Requires: %{name}-common = %{evr}
 Requires: plasma-systemsettings
 Requires: kf6-kcmutils
@@ -111,12 +123,15 @@ Requires: geoclue2
 Requires: polkit
 Requires: systemd
 
-%description kcm-location
+%description -n ultramarine-kcm-location
 System Settings module that turns GeoClue location services on or off for the
 whole system, until Plasma ships its own switch.
 
-%package dgpu
+%package -n ultramarine-plasma-dgpu
 Summary: Plasma launcher context menu addition to launch on dedicated GPU
+Provides: %{name}-dgpu = %{evr}
+Provides: %{name}-dgpu%{?_isa} = %{evr}
+Obsoletes: %{name}-dgpu < %{evr}
 Requires: %{name}-common = %{evr}
 # ultramarine-dgpu-launch gets the discrete GPU's environment from switcheroo-control
 # over D-Bus and runs the app itself. It shows up in app launchers only.
@@ -125,17 +140,20 @@ Requires: %{name}-common = %{evr}
 Requires: switcheroo-control
 Requires: systemd-udev
 
-%description dgpu
+%description -n ultramarine-plasma-dgpu
 Adds a "Launch Using Dedicated Graphics Card" action to the Plasma app launchers
 on systems with hybrid graphics.
 
-%package office-apps
+%package -n ultramarine-office-dialog
 Summary: Popup for Ultramarine users to install an office suite
+Provides: %{name}-office-apps = %{evr}
+Provides: %{name}-office-apps%{?_isa} = %{evr}
+Obsoletes: %{name}-office-apps < %{evr}
 Requires: %{name}-common = %{evr}
 Requires: flatpak
 Requires: PackageKit
 
-%description office-apps
+%description -n ultramarine-office-dialog
 A helper that offers to install an office suite when a document is opened and
 none is installed.
 
@@ -173,24 +191,24 @@ install -Dpm 0644 %{SOURCE1} %{buildroot}%{_sysconfdir}/xdg/kdeglobals
 %desktop_file_validate %{buildroot}%{_kf6_datadir}/applications/org.ultramarine.OfficeInstaller.desktop
 
 # ultramarine-release's presets enable the automatic update timer.
-%post updates
+%post -n ultramarine-updater
 %systemd_post ultramarine-updates-automatic.timer
 
-%preun updates
+%preun -n ultramarine-updater
 %systemd_preun ultramarine-updates-automatic.timer
 
-%postun updates
+%postun -n ultramarine-updater
 # the service is a oneshot started by the timer, so there's nothing to restart
 %systemd_postun ultramarine-updates-automatic.timer
 
 # udev runs the dGPU check at boot and on GPU hotplug. Run it now too, so the
 # action shows up without a reboot. (Skipped in image builds w/ no running systemd)
-%post dgpu
+%post -n ultramarine-plasma-dgpu
 if [ -d /run/systemd/system ]; then
     systemctl --no-block restart ultramarine-dgpu-detect.service >/dev/null 2>&1 || :
 fi
 
-%postun dgpu
+%postun -n ultramarine-plasma-dgpu
 if [ $1 -eq 0 ]; then
     rm -rf /run/ultramarine-dgpu-launch
 fi
@@ -203,12 +221,12 @@ fi
 %license LICENSE
 %{_kf6_datadir}/systemsettings/categories/settings-ultramarine.desktop
 
-%files kcm-updates
+%files -n ultramarine-kcm-updates
 %config(noreplace) %{_sysconfdir}/xdg/kdeglobals
 %{_kf6_qtplugindir}/plasma/kcms/systemsettings/kcm_ultramarine_updates.so
 %{_kf6_datadir}/applications/kcm_ultramarine_updates.desktop
 
-%files updates
+%files -n ultramarine-updater
 %{_libexecdir}/ultramarine-updates
 %{_datadir}/polkit-1/actions/org.ultramarine.updates.policy
 %{_unitdir}/ultramarine-updates-automatic.service
@@ -219,17 +237,17 @@ fi
 %dir %{_sysconfdir}/ultramarine-updates
 %ghost %config(noreplace) %{_sysconfdir}/ultramarine-updates/settings.json
 
-%files kcm-tweaks
+%files -n ultramarine-kcm-tweaks
 %{_kf6_qtplugindir}/plasma/kcms/systemsettings/kcm_ultramarine_tweaks.so
 %{_kf6_datadir}/applications/kcm_ultramarine_tweaks.desktop
 
-%files kcm-location
+%files -n ultramarine-kcm-location
 %{_kf6_qtplugindir}/plasma/kcms/systemsettings/kcm_ultramarine_location.so
 %{_kf6_datadir}/applications/kcm_ultramarine_location.desktop
 %{_libexecdir}/ultramarine-location-helper
 %{_datadir}/polkit-1/actions/org.ultramarine.location.policy
 
-%files dgpu
+%files -n ultramarine-plasma-dgpu
 %{_libexecdir}/ultramarine-dgpu-detect
 %{_libexecdir}/ultramarine-dgpu-launch
 %{_udevrulesdir}/90-ultramarine-dgpu.rules
@@ -240,11 +258,14 @@ fi
 # broken symlink until ultramarine-dgpu-detect finds a hybrid GPU setup
 %{_datadir}/plasma/kickeractions/ultramarine-dgpu-launch.desktop
 
-%files office-apps
+%files -n ultramarine-office-dialog
 %{_libexecdir}/ultramarine-office-installer
 %{_kf6_datadir}/applications/org.ultramarine.OfficeInstaller.desktop
 
 %changelog
+* Sun Nov 29 2026 Cypress Reed <cypress@fyralabs.com>
+- rename subpackages to drop the ultramarine-plasma-settings prefix
+
 * Mon Nov 02 2026 Cypress Reed <cypress@fyralabs.com>
 - split into subpackages
 
