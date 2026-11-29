@@ -420,7 +420,7 @@
       <!-- <packagereq type="default">ultramarine-kcm-tweaks</packagereq> -->
       <packagereq type="default">ultramarine-kcm-location</packagereq>
       <packagereq type="default">ultramarine-plasma-dgpu</packagereq>
-      <packagereq type="default">ultramarine-office-dialog</packagereq>
+      <packagereq type="default">ultramarine-office-installer</packagereq>
       <packagereq type="default">plasma-milou</packagereq>
       <!-- <packagereq type="default">okular</packagereq> flatpak'd -->
       <packagereq type="default">koko</packagereq>
