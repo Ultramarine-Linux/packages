@@ -57,7 +57,7 @@
 Summary:	Ultramarine release files
 Name:		ultramarine-release
 Version:	%{dist_version}
-Release:	11%{?dist}
+Release:	12%{?dist}
 License:	MIT
 Source0:	LICENSE
 URL:        https://ultramarine-linux.org
@@ -114,6 +114,8 @@ Source73:   polycrystal-ultramarine-xfce.json
 Source80:   https://github.com/Ultramarine-Linux/anywhere/archive/%{anywhere_conf_commit}.tar.gz
 
 Source90:   ultramarine-installonly-2.conf
+
+Source91:   exclude-fedora-release.conf
 
 BuildRequires:    systemd-rpm-macros
 
@@ -781,6 +783,7 @@ ln -s ultramarine-release %{buildroot}%{_sysconfdir}/system-release
 
 # dnf configurations
 install -Dpm644 %SOURCE90 %buildroot%_datadir/dnf5/libdnf.conf.d/ultramarine-installonly-2.conf
+install -Dpm644 %SOURCE91 %buildroot%_datadir/dnf5/libdnf.conf.d/exclude-fedora-release.conf
 
 # Create the common os-release file
 %{lua:
@@ -1119,6 +1122,7 @@ fi
 
 %files common
 %_datadir/dnf5/libdnf.conf.d/ultramarine-installonly-2.conf
+%_datadir/dnf5/libdnf.conf.d/exclude-fedora-release.conf
 %{_datadir}/dnf/plugins/copr.vendor.conf
 %{_sysconfdir}/anaconda/profile.d/ultramarine.conf
 %{_sysconfdir}/anaconda/profile.d/ultramarine-budgie.conf
