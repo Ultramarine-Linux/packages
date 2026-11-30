@@ -1,6 +1,6 @@
 Name:		ultramarine-niri-settings
 Version:	0.1.7
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Default configuration for Ultramarine Niri
 
 License:	GPL-3.0-or-later
@@ -30,7 +30,7 @@ Requires:	noctalia-greeter
 %license LICENSE
 %doc README.md
 %dir %{_sysconfdir}/niri
-%config(noreplace) %{_sysconfdir}/niri/config.kdl
+%{_sysconfdir}/niri/config.kdl
 %config(noreplace) %{_sysconfdir}/xdg/niri-xdg-terminals.list
 %config(noreplace) %{_sysconfdir}/greetd/ultramarine-niri.toml
 %dir %{_unitdir}/greetd.service.d
