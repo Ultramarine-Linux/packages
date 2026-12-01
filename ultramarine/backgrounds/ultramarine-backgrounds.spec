@@ -2,7 +2,7 @@
 
 Name: ultramarine-backgrounds
 # This version tracks the upstream version tag. Do not bump this when branching a new release unless the upstream release matches.
-Version: 45.2
+Version: 45.3
 Release: 1%{?dist}
 BuildArch: noarch
 # details for the artworks' licenses can be seen in the COPYING file
@@ -100,6 +100,7 @@ kde_all 42/sea-of-imagination{,-dark}.png "Sea of Imagination"
 kde_all 43/"Valley Bowl "{Day,Night}time.png "Valley Bowl"
 kde_all 44/Breakthrough-{Light,Dark}.png "Breakthrough"
 kde_all 45/frutiger-{light,dark}.png "Frutiger"
+kde_all 45/vitruvian_mizuki-{light,dark}.png "Vitruvian Mizuki"
 kde_one preview/blueprint.png "Ultramarine Preview"
 kde_all ultramarine/ultramarine-{light,dark}.png "Ultramarine"
 kde_one extras/mizuki.png "Mizuki at Home"
