@@ -2,7 +2,7 @@
 
 Name:    ultramarine-plasma-settings
 Version: 0.1.9
-Release: 4%{?dist}
+Release: 5%{?dist}
 Summary: Ultramarine Plasma System Settings modules
 
 License: GPL-3.0-only
@@ -42,7 +42,7 @@ Recommends: ultramarine-kcm-updates%{?_isa} = %{evr}
 Recommends: ultramarine-kcm-tweaks%{?_isa} = %{evr}
 Recommends: ultramarine-kcm-location%{?_isa} = %{evr}
 Recommends: ultramarine-plasma-dgpu%{?_isa} = %{evr}
-Recommends: ultramarine-office-dialog%{?_isa} = %{evr}
+Recommends: ultramarine-office-installer%{?_isa} = %{evr}
 
 Packager: Cypress Reed <cypress@fyralabs.com>
 
@@ -144,7 +144,7 @@ Requires: systemd-udev
 Adds a "Launch Using Dedicated Graphics Card" action to the Plasma app launchers
 on systems with hybrid graphics.
 
-%package -n ultramarine-office-dialog
+%package -n ultramarine-office-installer
 Summary: Popup for Ultramarine users to install an office suite
 Provides: %{name}-office-apps = %{evr}
 Provides: %{name}-office-apps%{?_isa} = %{evr}
@@ -153,7 +153,7 @@ Requires: %{name}-common = %{evr}
 Requires: flatpak
 Requires: PackageKit
 
-%description -n ultramarine-office-dialog
+%description -n ultramarine-office-installer
 A helper that offers to install an office suite when a document is opened and
 none is installed.
 
@@ -258,7 +258,7 @@ fi
 # broken symlink until ultramarine-dgpu-detect finds a hybrid GPU setup
 %{_datadir}/plasma/kickeractions/ultramarine-dgpu-launch.desktop
 
-%files -n ultramarine-office-dialog
+%files -n ultramarine-office-installer
 %{_libexecdir}/ultramarine-office-installer
 %{_kf6_datadir}/applications/org.ultramarine.OfficeInstaller.desktop
 
