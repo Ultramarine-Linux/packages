@@ -597,6 +597,7 @@
       <packagereq type="default">gnome-software</packagereq>
       <packagereq type="default">nwg-displays</packagereq>
       <packagereq type="default">nano-default-editor</packagereq>
+      <packagereq type="default">nirinit</packagereq>
     </packagelist>
   </group>
   <environment>
