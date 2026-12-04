@@ -1,6 +1,6 @@
 Name:           ultramarine-systemd-presets
 Version:        1
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Ultramarine systemd presets
 URL:            https://src.fedoraproject.org/rpms/redhat-systemd-presets
 License:        MIT
@@ -19,6 +19,7 @@ Source20:       80-server.preset
 Source21:       88-ultramarine-chromebook-default.preset
 Source22:       91-ultramarine-surface-default.preset
 Source23:       100-ultramarine-niri-default.preset
+Source24:       85-ultramarine-niri-user.preset
 
 # Desktop preset files
 Source27:       81-desktop.preset
@@ -173,6 +174,7 @@ that determine which services are enabled by default.
 
 %files niri
 %{_presetdir}/100-ultramarine-niri-default.preset
+%{_userpresetdir}/85-ultramarine-niri-user.preset
 
 %prep
 %autosetup -T -c
@@ -194,6 +196,7 @@ install -Dm0644 %{SOURCE20} -t %{buildroot}%{_presetdir}/
 install -Dm0644 %{SOURCE21} -t %{buildroot}%{_presetdir}/
 install -Dm0644 %{SOURCE22} -t %{buildroot}%{_presetdir}/
 install -Dm0644 %{SOURCE23} -t %{buildroot}%{_presetdir}/
+install -Dm0644 %{SOURCE24} -t %{buildroot}%{_userpresetdir}/
 
 # Common desktop preset
 install -Dm0644 %{SOURCE27} -t %{buildroot}%{_presetdir}/
@@ -203,6 +206,9 @@ install -Dm0644 %{SOURCE37} -t %{buildroot}%{_presetdir}/
 
 
 %changelog
+* Thu Dec 03 2026 Its-J <jonah@fyralabs.com> - 1-6
+- Enable nirinit for UM Niri
+
 * Sun Nov 22 2026 Its-J <jonah@fyralabs.com> - 1-4
 - Add Ultramarine Niri support
 
