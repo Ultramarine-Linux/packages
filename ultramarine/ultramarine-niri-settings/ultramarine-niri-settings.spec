@@ -1,5 +1,5 @@
 Name:		ultramarine-niri-settings
-Version:	0.2.0
+Version:	0.1.10
 Release:	2%{?dist}
 Summary:	Default configuration for Ultramarine Niri
 
