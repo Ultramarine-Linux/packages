@@ -41,6 +41,8 @@ Requires:	noctalia-greeter
 %{_appsdir}/ultramarine-noctalia-settings.desktop
 %{_datadir}/glib-2.0/schemas/60-ultramarine-niri.gschema.override
 %{_datadir}/ultramarine-niri/
+%dir %{_userunitdir}/niri.service.d
+%{_userunitdir}/niri.service.d/ultramarine-niri.conf
 
 %changelog
 * Sat Nov 21 2026 Its-J <jonah@fyralabs.com> - 0.1.2-1
