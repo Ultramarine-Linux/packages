@@ -1,5 +1,5 @@
 Name:		ultramarine-niri-settings
-Version:	0.1.9
+Version:	0.2.0
 Release:	2%{?dist}
 Summary:	Default configuration for Ultramarine Niri
 
@@ -14,6 +14,7 @@ BuildRequires:	systemd-rpm-macros
 Requires:	niri
 Requires:	noctalia
 Requires:	noctalia-greeter
+Requires:   xdg-user-dirs
 
 %description
 %{summary}.
@@ -41,6 +42,7 @@ Requires:	noctalia-greeter
 %{_appsdir}/ultramarine-noctalia-settings.desktop
 %{_datadir}/glib-2.0/schemas/60-ultramarine-niri.gschema.override
 %{_datadir}/ultramarine-niri/
+%{_libexecdir}/ultramarine-niri-xdg-bookmarks
 
 %changelog
 * Sat Nov 21 2026 Its-J <jonah@fyralabs.com> - 0.1.2-1
