@@ -57,7 +57,7 @@
 Summary:	Ultramarine release files
 Name:		ultramarine-release
 Version:	%{dist_version}
-Release:	12%{?dist}
+Release:	13%{?dist}
 License:	MIT
 Source0:	LICENSE
 URL:        https://ultramarine-linux.org
@@ -143,6 +143,7 @@ Provides:   generic-release = %{version}-%{release}
 # presets moved out of the release package in 45, like fedora-release-common and
 # redhat-systemd-presets. without them every unit gets enabled, plasma-setup and networkd too
 Requires:   ultramarine-systemd-presets
+Obsoletes:  system76-scheduler <= 2.0.2-2
 
 %description common
 Release files common to all Editions and Spins
