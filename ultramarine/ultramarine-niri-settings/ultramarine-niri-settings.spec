@@ -1,6 +1,6 @@
 Name:		ultramarine-niri-settings
-Version:	0.1.9
-Release:	2%{?dist}
+Version:	0.1.10
+Release:	1%{?dist}
 Summary:	Default configuration for Ultramarine Niri
 
 License:	GPL-3.0-or-later
