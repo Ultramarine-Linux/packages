@@ -530,6 +530,7 @@
       <packagereq type="default">system-config-printer</packagereq>
       <packagereq type="default">mugshot</packagereq>
       <packagereq type="default">mate-user-admin</packagereq>
+      <packagereq type="default">menulibre</packagereq>
       </packagelist>
   </group>
   <environment>
