@@ -578,8 +578,7 @@
       <packagereq type="default">gnome-keyring-pam</packagereq>
       <packagereq type="default">xdg-user-dirs</packagereq>
       <packagereq type="default">xdg-user-dirs-gtk</packagereq>
-      <packagereq type="default">nautilus</packagereq>
-      <packagereq type="default">nautilus-open-any-terminal</packagereq>
+      <packagereq type="default">luciole</packagereq>
       <packagereq type="default">gnome-disk-utility</packagereq>
       <packagereq type="default">papers-thumbnailer</packagereq>
       <packagereq type="default">gvfs-smb</packagereq>
