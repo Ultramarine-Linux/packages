@@ -1,8 +1,8 @@
 # Ultramarine Server
 
-# Tetra host agent. It is socket-activated: tetra.service starts on the first
-# connection to /run/tetra/tetra.sock.
-enable tetra.socket
+# Kermo host agent. It is socket-activated: kermo.service starts on the first
+# connection to /run/kermo/kermo.sock.
+enable kermo.socket
 
 # Docker-compatible API socket, used by podman-docker and Docker tooling
 enable podman.socket
@@ -10,7 +10,7 @@ enable podman.socket
 # Remote access ships disabled; an admin enables it explicitly.
 disable tailscaled.service
 
-enable tetra-setup-code.service
+enable kermo-setup-code.service
 
 # Automatic updates for mutable installs. The service skips image-based
 # (bootc) installs, which update through bootc instead.

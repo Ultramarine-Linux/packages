@@ -2,8 +2,8 @@
 
 [Unit]
 Description=Ultramarine Server dashboard
-Requires=tetra.socket
-After=tetra.socket
+Requires=kermo.socket
+After=kermo.socket
 
 [Container]
 ContainerName=ultramarine-dashboard
@@ -11,17 +11,17 @@ ContainerName=ultramarine-dashboard
 Image=@DASHBOARD_IMAGE@@@DASHBOARD_DIGEST@
 # bootc keeps bound images in its own store, which Podman does not read by default.
 GlobalArgs=--storage-opt=additionalimagestore=/usr/lib/bootc/storage
-# Run as the host ultramarine-dashboard account: Tetra identifies the dashboard
+# Run as the host ultramarine-dashboard account: Kermo identifies the dashboard
 # by this UID on its socket. User=/Group= are resolved inside the image, so they
 # must be numeric, and there must be no user namespace remapping them.
 UserNS=host
 User=@DASHBOARD_ID@
 Group=@DASHBOARD_ID@
-# The tetra group may connect to /run/tetra/tetra.sock (root:tetra 0660).
-GroupAdd=@TETRA_GID@
+# The kermo group may connect to /run/kermo/kermo.sock (root:kermo 0660).
+GroupAdd=@KERMO_GID@
 # Mount the socket's directory rather than the socket itself, so the mount
-# doesn't go stale when tetra.socket recreates the socket.
-Volume=/run/tetra:/run/tetra:ro
+# doesn't go stale when kermo.socket recreates the socket.
+Volume=/run/kermo:/run/kermo:ro
 # Caddy is the only ingress. A rootful container has its own loopback, so
 # publish the port on the host's loopback only.
 PublishPort=127.0.0.1:3972:3972
@@ -32,7 +32,7 @@ Environment=UM_DASHBOARD_STATE_DIR=/var/lib/ultramarine-dashboard
 # trust exactly the one X-Forwarded-For hop it adds.
 Environment=ADDRESS_HEADER=X-Forwarded-For
 Environment=XFF_DEPTH=1
-# Shipped empty by the package; Tetra rewrites it (e.g. ORIGIN once the
+# Shipped empty by the package; Kermo rewrites it (e.g. ORIGIN once the
 # server's hostname is set).
 EnvironmentFile=/etc/ultramarine-dashboard/env
 NoNewPrivileges=true

@@ -13,5 +13,5 @@
 /etc/NetworkManager/system-connections
 /etc/caddy
 /etc/ultramarine-dashboard
-/etc/tetra
+/etc/kermo
 /etc/ssh/ssh_host_*

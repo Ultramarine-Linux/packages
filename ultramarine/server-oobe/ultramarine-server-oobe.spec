@@ -8,7 +8,7 @@
 
 Name:           ultramarine-server-oobe
 Version:        0.1.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Local first-run setup for Ultramarine Server
 SourceLicense:  AGPL-3.0-only AND GPL-3.0-or-later
 # tdnx crate licenses: cargo tree -p tdnx --no-default-features --features server-oobe
@@ -31,7 +31,7 @@ BuildRequires:  pnpm
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  lld
 
-Requires:       tetra
+Requires:       kermo
 Requires:       nodejs
 
 Packager:       Cypress Reed <cypress@fyralabs.com>
@@ -111,5 +111,8 @@ install -Dpm755 %{taidan_dir}/target/rpm/tdnx %{buildroot}%{_libexecdir}/ultrama
 %dir %attr(0750, ultramarine-oobe, ultramarine-oobe) %{_sharedstatedir}/ultramarine-server-oobe
 
 %changelog
+* Sat Dec 12 2026 Cypress Reed <cypress@fyralabs.com>
+- Require kermo, tetra was renamed
+
 * Thu Jul 30 2026 Cypress Reed <cypress@fyralabs.com>
 - Initial package release
