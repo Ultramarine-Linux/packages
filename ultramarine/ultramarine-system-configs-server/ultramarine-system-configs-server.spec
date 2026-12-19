@@ -1,6 +1,6 @@
 Name:           ultramarine-system-configs-server
 Version:        45
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Ultramarine Server default configuration
 BuildArch:      noarch
 License:        MIT
@@ -19,7 +19,7 @@ BuildRequires:  systemd-rpm-macros
 Requires:       dnf5-plugin-automatic
 # Runs the snapper hook in ultramarine-snapper.actions
 Requires:       libdnf5-plugin-actions
-# Enables the server's services (Tetra, the Podman socket, automatic updates, snapper cleanup)
+# Enables the server's services (Kermo, the Podman socket, automatic updates, snapper cleanup)
 Requires:       ultramarine-systemd-presets-server
 
 %description
@@ -40,7 +40,7 @@ install -Dm644 %{SOURCE5} %{buildroot}%{_datadir}/snapper/filters/ultramarine-se
 cp %{S:6} .
 
 %post
-%systemd_post tetra.socket podman.socket dnf5-automatic.timer snapper-cleanup.timer
+%systemd_post kermo.socket podman.socket dnf5-automatic.timer snapper-cleanup.timer
 
 %files
 %dir %{_unitdir}/caddy.service.d
@@ -55,6 +55,9 @@ cp %{S:6} .
 %license LICENCE.txt
 
 %changelog
+* Sat Dec 12 2026 Cypress Reed <cypress@fyralabs.com>
+- Enable kermo.socket and snapshot /etc/kermo, tetra was renamed
+
 * Wed Oct 21 2026 Cypress Reed <cypress@fyralabs.com>
 - Split out of ultramarine-system-configs
 - Move the server preset to ultramarine-systemd-presets-server

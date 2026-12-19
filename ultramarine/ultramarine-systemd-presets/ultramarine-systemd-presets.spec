@@ -1,6 +1,6 @@
 Name:           ultramarine-systemd-presets
 Version:        1
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Ultramarine systemd presets
 URL:            https://src.fedoraproject.org/rpms/redhat-systemd-presets
 License:        MIT
@@ -206,6 +206,9 @@ install -Dm0644 %{SOURCE37} -t %{buildroot}%{_presetdir}/
 
 
 %changelog
+* Sat Dec 12 2026 Cypress Reed <cypress@fyralabs.com> - 1-7
+- Enable kermo.socket and kermo-setup-code.service, tetra was renamed
+
 * Thu Dec 03 2026 Its-J <jonah@fyralabs.com> - 1-6
 - Enable nirinit for UM Niri
 
