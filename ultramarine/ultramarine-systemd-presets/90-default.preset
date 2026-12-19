@@ -372,10 +372,6 @@ enable ostree-finalize-staged.path
 # https://bugzilla.redhat.com/show_bug.cgi?id=1655602
 enable docker.socket
 
-# Enable the service for adding Fedora OCI repos to flatpak
-# https://bugzilla.redhat.com/show_bug.cgi?id=1696225
-enable flatpak-add-fedora-repos.service
-
 # Run fstrim weekly on filesystems listed in fstab
 enable fstrim.timer
 
