@@ -5,7 +5,7 @@
 
 Name:    ultramarine-powerdevil
 Version: 6.8.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 # Replaces Fedora's powerdevil.
 Provides:       powerdevil = %{evr}
 Provides:       powerdevil%{?_isa} = %{evr}
