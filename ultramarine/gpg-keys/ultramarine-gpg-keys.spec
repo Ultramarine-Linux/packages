@@ -2,7 +2,7 @@
 
 Name:           ultramarine-gpg-keys
 Version:        46
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        GPG keys for Ultramarine
 Requires:       filesystem >= 3.18-6
 
@@ -37,8 +37,7 @@ GPG keys for Ultramarine, used for verifying RPM package signatures.
 %build
 
 %install
-install -d -m 755 $RPM_BUILD_ROOT/etc/pki/rpm-gpg
-install -m 644 %{_sourcedir}/RPM-GPG-KEY* $RPM_BUILD_ROOT/etc/pki/rpm-gpg/
+install -Dm644 %{_sourcedir}/RPM-GPG-KEY* -t %{buildroot}%{_datadir}/pki/rpm-gpg
 
 %files
-/etc/pki/rpm-gpg/RPM-GPG-KEY-*
+%{_datadir}/pki/rpm-gpg/RPM-GPG-KEY-*
