@@ -2,7 +2,7 @@
 
 Name: ultramarine-repos
 Version: %{_dist_version}
-Release: 6%{?dist}
+Release: 7%{?dist}
 License: MIT
 Summary: Repositories for Ultramarine
 Requires: %{name}-common = %{version}-%{release}
